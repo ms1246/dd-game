@@ -9,7 +9,7 @@ script = ExtResource( 1 )
 
 [node name="Layers" type="Node2D" parent="."]
 
-[node name="TileMap" type="TileMap" parent="Layers"]
+[node name="Layer1" type="TileMap" parent="Layers"]
 tile_set = ExtResource( 2 )
 cell_size = Vector2( 8, 8 )
 format = 1

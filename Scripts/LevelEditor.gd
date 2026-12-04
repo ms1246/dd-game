@@ -20,8 +20,12 @@ enum TileLayer {
 
 export (int, "Ground", "Decoration", "Collision", "Foreground") var current_layer = 0
 
-# CHANGE IT
-onready var tile_map = $Layers/TileMap
+onready var layers = [
+	$Layers/Layer1
+]
+
+func get_current_tilemap():
+	return layers[current_layer]
 
 func _ready():
 	camera_target = editor_camera.position
@@ -52,23 +56,29 @@ func _process(delta):
 
 	editor_camera.zoom.x = clamp(editor_camera.zoom.x, min_zoom, max_zoom)
 	editor_camera.zoom.y = clamp(editor_camera.zoom.y, min_zoom, max_zoom)
+	
+	if Input.is_mouse_button_pressed(BUTTON_LEFT):
+		add_tile_at_mouse_position()
+
+	if Input.is_mouse_button_pressed(BUTTON_RIGHT):
+		remove_tile_at_mouse_position()
 
 
 ## TODO
-func add_tile_at_mouse_position():
+func add_tile_at_mouse_position(tile_id = 1):
 	print("THIS")
 	var mouse_pos = get_global_mouse_position()
-	var cell_pos = tile_map.world_to_map(mouse_pos)  # Convert mouse position to cell position
-	if tile_map.get_cellv(cell_pos) == -1:
+	var cell_pos = get_current_tilemap().world_to_map(mouse_pos)  # Convert mouse position to cell position
+	if get_current_tilemap().get_cellv(cell_pos) == -1:
 		# Set the tile and mark the chunk as modified
-		tile_map.set_cellv(cell_pos, 1)  # Change to the desired tile type
+		get_current_tilemap().set_cellv(cell_pos, tile_id)  # Change to the desired tile type
 
 # Remove tile at mouse position
 func remove_tile_at_mouse_position():
 	var mouse_pos = get_global_mouse_position()
-	var cell_pos = tile_map.world_to_map(mouse_pos)  # Convert mouse position to cell position
-	if (tile_map.get_cellv(cell_pos) != -1):
-		tile_map.set_cellv(cell_pos, -1)  # Set to -1 to remove the tile
+	var cell_pos = get_current_tilemap().world_to_map(mouse_pos)  # Convert mouse position to cell position
+	if (get_current_tilemap().get_cellv(cell_pos) != -1):
+		get_current_tilemap().set_cellv(cell_pos, -1)  # Set to -1 to remove the tile
 
 
 func _input(event):
