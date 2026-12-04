@@ -1,0 +1,9 @@
+[gd_scene format=2]
+
+[node name="Camera2D" type="Camera2D"]
+z_as_relative = false
+current = true
+limit_left = -250
+limit_bottom = 250
+smoothing_enabled = true
+smoothing_speed = 10.0

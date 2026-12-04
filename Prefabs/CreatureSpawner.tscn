@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=2]
+
+[ext_resource path="res://Scripts/CreatureSpawner.gd" type="Script" id=1]
+
+[node name="CreatureSpawner" type="Node2D"]
+z_index = 5
+script = ExtResource( 1 )

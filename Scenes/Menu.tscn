@@ -1,0 +1,203 @@
+[gd_scene load_steps=20 format=2]
+
+[ext_resource path="res://Prefabs/Player.tscn" type="PackedScene" id=1]
+[ext_resource path="res://Prefabs/Jeb.tscn" type="PackedScene" id=2]
+[ext_resource path="res://Assets/Fonts/monogram.ttf" type="DynamicFontData" id=3]
+[ext_resource path="res://Assets/my_theme.tres" type="Theme" id=4]
+[ext_resource path="res://Scripts/Menu.gd" type="Script" id=5]
+[ext_resource path="res://Assets/Tiles/Tiles.tres" type="TileSet" id=6]
+[ext_resource path="res://Prefabs/ladder.tscn" type="PackedScene" id=7]
+[ext_resource path="res://Prefabs/sign.tscn" type="PackedScene" id=8]
+[ext_resource path="res://Prefabs/CreatureSpawner.tscn" type="PackedScene" id=9]
+[ext_resource path="res://Prefabs/OutOfBounds.tscn" type="PackedScene" id=10]
+[ext_resource path="res://Prefabs/killzone.tscn" type="PackedScene" id=11]
+
+[sub_resource type="DynamicFont" id=7]
+size = 64
+outline_size = 4
+outline_color = Color( 0, 0, 0, 1 )
+font_data = ExtResource( 3 )
+
+[sub_resource type="DynamicFont" id=6]
+size = 128
+outline_size = 6
+outline_color = Color( 0, 0, 0, 1 )
+font_data = ExtResource( 3 )
+
+[sub_resource type="DynamicFont" id=1]
+size = 64
+outline_size = 4
+outline_color = Color( 0, 0, 0, 1 )
+extra_spacing_top = -2
+extra_spacing_char = 7
+font_data = ExtResource( 3 )
+
+[sub_resource type="StyleBoxFlat" id=5]
+bg_color = Color( 0.776471, 0.815686, 0.360784, 1 )
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color( 0.294118, 0.552941, 0.956863, 1 )
+
+[sub_resource type="StyleBoxFlat" id=4]
+bg_color = Color( 0.611765, 0.937255, 0.317647, 1 )
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color( 0.294118, 0.552941, 0.956863, 1 )
+corner_radius_bottom_right = 2
+
+[sub_resource type="StyleBoxFlat" id=3]
+bg_color = Color( 0.917647, 0.964706, 0.411765, 1 )
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color( 0.294118, 0.552941, 0.956863, 1 )
+
+[sub_resource type="LineShape2D" id=9]
+
+[sub_resource type="RectangleShape2D" id=8]
+extents = Vector2( 19.3333, 14.3333 )
+
+[node name="Menu" type="Node2D"]
+script = ExtResource( 5 )
+
+[node name="Camera2D" type="Camera2D" parent="." groups=["cameras"]]
+position = Vector2( 239, 261 )
+current = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Version" type="Label" parent="CanvasLayer"]
+anchor_right = 1.0
+margin_left = 22.0
+margin_top = 151.0
+margin_right = -360.0
+margin_bottom = 211.0
+theme = ExtResource( 4 )
+custom_fonts/font = SubResource( 7 )
+text = "1.0"
+align = 1
+valign = 1
+
+[node name="Game Name" type="Label" parent="CanvasLayer"]
+physics_interpolation_mode = 0
+anchor_right = 1.0
+margin_top = 56.0
+margin_bottom = 176.0
+theme = ExtResource( 4 )
+custom_fonts/font = SubResource( 6 )
+text = "GAME BUILD"
+align = 1
+valign = 1
+
+[node name="Button" type="Button" parent="CanvasLayer"]
+anchor_left = 0.508
+anchor_top = 0.556
+anchor_right = 0.508
+anchor_bottom = 0.556
+margin_left = -235.0
+margin_top = -63.0
+margin_right = -23.0
+margin_bottom = 14.0
+theme = ExtResource( 4 )
+custom_fonts/font = SubResource( 1 )
+custom_styles/hover = SubResource( 5 )
+custom_styles/pressed = SubResource( 4 )
+custom_styles/normal = SubResource( 3 )
+text = "PLAY"
+
+[node name="volume slider" type="HSlider" parent="CanvasLayer"]
+anchor_left = 1.0
+anchor_right = 1.0
+margin_left = -160.0
+margin_top = 19.0
+margin_right = -23.0
+margin_bottom = 39.0
+mouse_filter = 1
+input_pass_on_modal_close_click = false
+theme = ExtResource( 4 )
+min_value = -30.0
+max_value = 1.0
+rounded = true
+scrollable = false
+
+[node name="Background" type="TileMap" parent="."]
+scale = Vector2( 3, 3 )
+tile_set = ExtResource( 6 )
+cell_size = Vector2( 8, 8 )
+format = 1
+tile_data = PoolIntArray( 655375, 5, 0, 655379, 5, 0, 720911, 5, 0, 720912, 5, 0, 720914, 5, 0, 720915, 5, 0, 786447, 5, 0, 786448, 5, 0, 786450, 5, 0, 786451, 5, 0, 851984, 5, 0, 851986, 5, 0, 917520, 5, 0, 917522, 5, 0, 983056, 5, 0, 983058, 5, 0, 1114111, 18, 0, 1179647, 18, 0, 1114116, 3, 0, 1114126, 3, 0, 1114129, 20, 0, 1114135, 2, 0, 1114136, 2, 0, 1114137, 2, 0, 1245183, 2, 0, 1179648, 2, 0, 1179649, 2, 0, 1179650, 2, 0, 1179651, 2, 0, 1179652, 2, 0, 1179653, 2, 0, 1179654, 2, 0, 1179655, 2, 0, 1179656, 2, 0, 1179657, 2, 0, 1179658, 2, 0, 1179659, 2, 0, 1179660, 2, 0, 1179661, 2, 0, 1179662, 2, 0, 1179663, 2, 0, 1179664, 2, 0, 1179665, 2, 0, 1179666, 2, 0, 1179667, 2, 0, 1179668, 2, 0, 1179669, 2, 0, 1310719, 1, 0, 1245184, 1, 0, 1245185, 1, 0, 1245186, 1, 0, 1245187, 1, 0, 1245188, 1, 0, 1245189, 1, 0, 1245190, 1, 0, 1245191, 1, 0, 1245192, 1, 0, 1245193, 1, 0, 1245194, 1, 0, 1245195, 1, 0, 1245196, 1, 0, 1245197, 1, 0, 1245198, 1, 0, 1245199, 1, 0, 1245200, 1, 0, 1245201, 1, 0, 1245202, 1, 0, 1245203, 1, 0, 1245204, 1, 0, 1245205, 1, 0, 1376255, 1, 0, 1310720, 1, 0, 1310721, 1, 0, 1310722, 1, 0, 1310723, 1, 0, 1310724, 1, 0, 1310725, 1, 0, 1310726, 1, 0, 1310727, 1, 0, 1310728, 1, 0, 1310729, 1, 0, 1310730, 1, 0, 1310731, 1, 0, 1310732, 1, 0, 1310733, 1, 0, 1310734, 1, 0, 1310735, 1, 0, 1310736, 1, 0, 1310737, 1, 0, 1310738, 1, 0, 1310739, 1, 0, 1310740, 1, 0, 1310741, 1, 0, 1441791, 1, 0, 1376256, 1, 0, 1376257, 1, 0, 1376258, 1, 0, 1376259, 1, 0, 1376260, 1, 0, 1376261, 1, 0, 1376262, 1, 0, 1376263, 1, 0, 1376264, 1, 0, 1376265, 1, 0, 1376266, 1, 0, 1376267, 1, 0, 1376268, 1, 0, 1376269, 1, 0, 1376270, 1, 0, 1376271, 1, 0, 1376272, 1, 0, 1376273, 1, 0, 1376274, 1, 0, 1376275, 1, 0, 1376276, 1, 0, 1376277, 1, 0 )
+
+[node name="Player" parent="." instance=ExtResource( 1 )]
+position = Vector2( 151, 419 )
+
+[node name="killzone" parent="." instance=ExtResource( 11 )]
+position = Vector2( 219, 633 )
+scale = Vector2( 3, 3 )
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killzone"]
+shape = SubResource( 9 )
+
+[node name="outofbounds" parent="." instance=ExtResource( 10 )]
+position = Vector2( 586, 375 )
+scale = Vector2( 3, 3 )
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="outofbounds"]
+position = Vector2( -6.66667, 2.66667 )
+shape = SubResource( 8 )
+
+[node name="Camera2D" type="Camera2D" parent="outofbounds" groups=["cameras"]]
+
+[node name="Foreground" type="TileMap" parent="."]
+scale = Vector2( 3, 3 )
+z_index = 2
+z_as_relative = false
+tile_set = ExtResource( 6 )
+cell_size = Vector2( 8, 8 )
+format = 1
+tile_data = PoolIntArray( 786448, 20, 0, 786449, 20, 0, 786450, 20, 0, 851984, 20, 0, 851985, 20, 0, 851986, 20, 0, 917520, 20, 0, 917521, 20, 0, 917522, 20, 0, 983056, 20, 0, 983057, 20, 0, 983058, 20, 0, 1048591, 20, 0, 1048592, 20, 0, 1048593, 20, 0, 1048594, 20, 0, 1048595, 20, 0, 1114127, 20, 0, 1114128, 20, 0, 1114130, 20, 0, 1114131, 20, 0 )
+
+[node name="CreatureSpawner" parent="." instance=ExtResource( 9 )]
+spawn_area = Rect2( 0, 250, 500, 400 )
+
+[node name="Interactables" type="Node2D" parent="."]
+
+[node name="Jeb" parent="Interactables" instance=ExtResource( 2 )]
+position = Vector2( 298, 420 )
+sign_text = "Yo! Dep, I am Jeb."
+
+[node name="ladder2" parent="Interactables" instance=ExtResource( 7 )]
+position = Vector2( 423, 396 )
+
+[node name="ladder9" parent="Interactables" instance=ExtResource( 7 )]
+position = Vector2( 423, 420 )
+
+[node name="ladder3" parent="Interactables" instance=ExtResource( 7 )]
+position = Vector2( 423, 372 )
+
+[node name="ladder4" parent="Interactables" instance=ExtResource( 7 )]
+position = Vector2( 423, 348 )
+
+[node name="ladder5" parent="Interactables" instance=ExtResource( 7 )]
+position = Vector2( 423, 324 )
+
+[node name="ladder6" parent="Interactables" instance=ExtResource( 7 )]
+position = Vector2( 423, 300 )
+
+[node name="ladder7" parent="Interactables" instance=ExtResource( 7 )]
+position = Vector2( 423, 276 )
+
+[node name="sign" parent="Interactables" instance=ExtResource( 8 )]
+position = Vector2( 198, 419 )
+sign_text = "hello.. can you climb the tower?"
+
+[node name="sign2" parent="Interactables" instance=ExtResource( 8 )]
+position = Vector2( 397, 252 )
+sign_text = "yay! you did it..."
+
+[connection signal="pressed" from="CanvasLayer/Button" to="." method="_on_Button_pressed"]
+[connection signal="value_changed" from="CanvasLayer/volume slider" to="." method="_on_volume_slider_value_changed"]

@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/golden drop.mp3-83654420b1f3652b741e7598e71e2e1a.mp3str"
+
+[deps]
+
+source_file="res://Assets/Audio/golden drop.mp3"
+dest_files=[ "res://.import/golden drop.mp3-83654420b1f3652b741e7598e71e2e1a.mp3str" ]
+
+[params]
+
+loop=true
+loop_offset=0

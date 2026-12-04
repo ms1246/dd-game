@@ -1,0 +1,44 @@
+[gd_scene load_steps=5 format=2]
+
+[ext_resource path="res://Assets/Tiles/Tiles.tres" type="TileSet" id=1]
+[ext_resource path="res://Prefabs/Player.tscn" type="PackedScene" id=2]
+[ext_resource path="res://Assets/Tiles/Sun.png" type="Texture" id=6]
+[ext_resource path="res://Scripts/game controller.gd" type="Script" id=8]
+
+[node name="Root" type="Node2D"]
+__meta__ = {
+"_edit_vertical_guides_": [  ]
+}
+
+[node name="TileMap" type="TileMap" parent="."]
+scale = Vector2( 3, 3 )
+z_index = -1
+tile_set = ExtResource( 1 )
+cell_size = Vector2( 8, 8 )
+cell_custom_transform = Transform2D( 0, 0, 0, 0, 0, 0 )
+format = 1
+
+[node name="Player" parent="." instance=ExtResource( 2 )]
+position = Vector2( 10, 52 )
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+position = Vector2( -3.33333, -17.3333 )
+scale = Vector2( 0.333333, 0.333333 )
+z_as_relative = false
+current = true
+zoom = Vector2( 0.8, 0.8 )
+smoothing_enabled = true
+smoothing_speed = 10.0
+
+[node name="Sun" type="Sprite" parent="."]
+position = Vector2( 120, -144 )
+scale = Vector2( 5, 5 )
+texture = ExtResource( 6 )
+
+[node name="game controller" type="Node2D" parent="."]
+unique_name_in_owner = true
+script = ExtResource( 8 )
+
+[node name="interactables" type="Node2D" parent="."]
+
+[connection signal="out_of_bounds" from="Player" to="Player" method="_on_Player_out_of_bounds"]

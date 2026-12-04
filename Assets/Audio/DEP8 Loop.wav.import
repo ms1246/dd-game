@@ -1,0 +1,23 @@
+[remap]
+
+importer="wav"
+type="AudioStreamSample"
+path="res://.import/DEP8 Loop.wav-866dec55e36c10464d5a308274c0aefe.sample"
+
+[deps]
+
+source_file="res://Assets/Audio/DEP8 Loop.wav"
+dest_files=[ "res://.import/DEP8 Loop.wav-866dec55e36c10464d5a308274c0aefe.sample" ]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=2
+edit/loop_begin=0
+edit/loop_end=264600
+compress/mode=0

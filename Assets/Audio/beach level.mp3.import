@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/beach level.mp3-842332e61919713ef2db6b714e26be47.mp3str"
+
+[deps]
+
+source_file="res://Assets/Audio/beach level.mp3"
+dest_files=[ "res://.import/beach level.mp3-842332e61919713ef2db6b714e26be47.mp3str" ]
+
+[params]
+
+loop=true
+loop_offset=0
