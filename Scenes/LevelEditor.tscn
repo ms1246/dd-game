@@ -1,24 +1,142 @@
-[gd_scene load_steps=4 format=2]
+[gd_scene load_steps=10 format=2]
 
 [ext_resource path="res://Scripts/LevelEditor.gd" type="Script" id=1]
 [ext_resource path="res://Assets/Tiles/Tiles.tres" type="TileSet" id=2]
 [ext_resource path="res://Scripts/Grid.gd" type="Script" id=3]
+[ext_resource path="res://Scripts/EditorCamera.gd" type="Script" id=4]
+[ext_resource path="res://Scripts/TilemapEditor.gd" type="Script" id=5]
+[ext_resource path="res://Scripts/TilePalette.gd" type="Script" id=6]
+[ext_resource path="res://Assets/my_theme.tres" type="Theme" id=7]
+[ext_resource path="res://Assets/Tiles/grass.png" type="Texture" id=8]
+
+[sub_resource type="AtlasTexture" id=1]
+atlas = ExtResource( 8 )
+region = Rect2( 0, 0, 8, 8 )
 
 [node name="LevelEditor" type="Node2D"]
 script = ExtResource( 1 )
 
-[node name="Layers" type="Node2D" parent="."]
+[node name="Level" type="Node2D" parent="."]
+unique_name_in_owner = true
 
-[node name="Layer1" type="TileMap" parent="Layers"]
+[node name="Layers" type="Node2D" parent="Level"]
+
+[node name="Ground" type="TileMap" parent="Level/Layers"]
 tile_set = ExtResource( 2 )
 cell_size = Vector2( 8, 8 )
 format = 1
 tile_data = PoolIntArray( 13, 5, 0, 196602, 5, 0, 262139, 5, 0, 262140, 5, 0, 262141, 5, 0, 262142, 5, 0, 262143, 5, 0, 196608, 5, 0, 196609, 5, 0, 196610, 5, 0, 196611, 5, 0, 196612, 5, 0, 196613, 5, 0, 196614, 5, 0, 262150, 5, 0, 262151, 5, 0, 851963, 5, 0, 851964, 5, 0, 786438, 5, 0, 786439, 5, 0, 786440, 5, 0, 786441, 5, 0, 917501, 5, 0, 917502, 5, 0, 917503, 5, 0, 851968, 5, 0, 851969, 5, 0, 851970, 5, 0, 851971, 5, 0, 851972, 5, 0, 851973, 5, 0, 851974, 5, 0 )
 
+[node name="TilemapEditor" type="Node2D" parent="."]
+script = ExtResource( 5 )
+
 [node name="EditorCamera" type="Camera2D" parent="."]
 unique_name_in_owner = true
 current = true
 zoom = Vector2( 0.4, 0.4 )
+script = ExtResource( 4 )
 
 [node name="Grid" type="Node2D" parent="EditorCamera"]
 script = ExtResource( 3 )
+
+[node name="EditorUI" type="CanvasLayer" parent="."]
+unique_name_in_owner = true
+
+[node name="Currrent Block" type="Label" parent="EditorUI"]
+margin_right = 40.0
+margin_bottom = 14.0
+text = "TILE"
+
+[node name="CameraCoordinates" type="Label" parent="EditorUI"]
+margin_top = 14.0
+margin_right = 40.0
+margin_bottom = 28.0
+text = "0, 0"
+
+[node name="MouseCoordinates" type="Label" parent="EditorUI"]
+margin_left = 1.0
+margin_top = 28.0
+margin_right = 45.0
+margin_bottom = 42.0
+text = "M: 0, 0"
+
+[node name="UI" type="Control" parent="EditorUI"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_top = 421.0
+grow_vertical = 2
+theme = ExtResource( 7 )
+
+[node name="SaveDialog" type="FileDialog" parent="EditorUI/UI"]
+margin_left = 72.0
+margin_top = -352.0
+margin_right = 424.0
+margin_bottom = 59.0
+access = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="EditorUI/UI"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = 2.0
+margin_right = -2.0
+margin_bottom = -3.0
+alignment = 2
+
+[node name="TilePalette" type="PanelContainer" parent="EditorUI/UI/VBoxContainer"]
+margin_right = 496.0
+margin_bottom = 51.0
+size_flags_vertical = 3
+theme = ExtResource( 7 )
+script = ExtResource( 6 )
+
+[node name="ScrollContainer" type="ScrollContainer" parent="EditorUI/UI/VBoxContainer/TilePalette"]
+margin_left = 6.0
+margin_top = 6.0
+margin_right = 490.0
+margin_bottom = 45.0
+
+[node name="GridContainer" type="GridContainer" parent="EditorUI/UI/VBoxContainer/TilePalette/ScrollContainer"]
+margin_right = 25.0
+margin_bottom = 25.0
+columns = 1000
+
+[node name="Example Button" type="TextureButton" parent="EditorUI/UI/VBoxContainer/TilePalette/ScrollContainer/GridContainer"]
+margin_right = 25.0
+margin_bottom = 25.0
+rect_min_size = Vector2( 25, 25 )
+texture_normal = SubResource( 1 )
+expand = true
+
+[node name="Toolbar" type="HFlowContainer" parent="EditorUI/UI/VBoxContainer"]
+margin_top = 55.0
+margin_right = 496.0
+margin_bottom = 76.0
+
+[node name="SaveButton" type="Button" parent="EditorUI/UI/VBoxContainer/Toolbar"]
+margin_right = 32.0
+margin_bottom = 21.0
+text = "SAVE"
+
+[node name="ClearButton" type="Button" parent="EditorUI/UI/VBoxContainer/Toolbar"]
+margin_left = 36.0
+margin_right = 74.0
+margin_bottom = 21.0
+text = "CLEAR"
+
+[node name="BackToMenu" type="Button" parent="EditorUI/UI/VBoxContainer/Toolbar"]
+margin_left = 78.0
+margin_right = 158.0
+margin_bottom = 21.0
+text = "BACK TO MENU"
+
+[node name="HidePalette" type="Button" parent="EditorUI/UI/VBoxContainer/Toolbar"]
+margin_left = 162.0
+margin_right = 242.0
+margin_bottom = 21.0
+text = "HIDE PALETTE"
+
+[connection signal="file_selected" from="EditorUI/UI/SaveDialog" to="." method="_on_SaveDialog_file_selected"]
+[connection signal="pressed" from="EditorUI/UI/VBoxContainer/Toolbar/SaveButton" to="." method="_on_SaveButton_pressed"]
+[connection signal="pressed" from="EditorUI/UI/VBoxContainer/Toolbar/ClearButton" to="." method="_on_ClearButton_pressed"]
+[connection signal="pressed" from="EditorUI/UI/VBoxContainer/Toolbar/BackToMenu" to="." method="_on_BackToMenu_pressed"]
+[connection signal="pressed" from="EditorUI/UI/VBoxContainer/Toolbar/HidePalette" to="." method="_on_HidePalette_pressed"]

@@ -15,3 +15,7 @@ func _on_volume_slider_value_changed(value):
 
 func _on_out_of_bounds(is_out_of_bounds):
 	ui_layer.visible != is_out_of_bounds
+
+
+func _on_GotoLevelEditor_pressed():
+	SceneTransition.change_scene("res://Scenes/LevelEditor.tscn")
